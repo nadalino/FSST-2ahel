@@ -6,8 +6,9 @@ int strlen(char *wort){
     int sz = 0;
     for (; wort[sz] != '\0'; sz++)
     {
-        return sz;
+        
     }
+    return sz;
 }
 
 void dump(char *wort){
@@ -15,8 +16,9 @@ void dump(char *wort){
     for (int i = 0; wort[i] != '\0'; i++)
     {
         printf("%c ", wort[i]);
-        printf("\n");
+        
     }
+    printf("\n");
 }
 
 char* init(int sz, char c){
@@ -49,10 +51,9 @@ int main(){
 
     dump(wort2);
     check(wort1, wort2, 'O');
-
-
     dump(wort2);
     check(wort1, wort2, 'X');
+    dump(wort2);
     free(wort2);
 
 
