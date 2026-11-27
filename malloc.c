@@ -59,9 +59,11 @@ int is_lower(char c){
 char normalize(char c){
 
     if (!is_upper(c) || !is_lower(c)) // !is_upper(c) || !is_lower(c) -> De Morgan
-    
         return -1;
-    return c + ('a' - 'A');
+    if (is_upper(c))    
+        return c + ('a' - 'A');
+    else
+        return c;
 }
 
 
