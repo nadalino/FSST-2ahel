@@ -1,50 +1,71 @@
 #include <stdio.h>
- 
-int strcmp(const char word1[], char word2[]){
-    int diff = 0;
-    for (int i = 0; word1[1] != '\0;' && !diff; diff |= word1[i] != word2[i], i++);
-    return diff;
+#include <stdlib.h>
+
+int strlen(char *wort) {
+    int sz = 0;
+    for (; wort[sz] != '\0'; sz++)
+        ;
+    return sz;
+}
+
+void dump(char *wort) {
+    for (int i = 0; wort[i] != '\0'; i++) {
+        printf("%c ", wort[i]);
+    }
+    printf("\n");
+}
+
+int is_upper(char c) {
+    return c >= 'A' && c <= 'Z';
+}
+
+int is_lower(char c) {
+    return c >= 'a' && c <= 'z';
+}
+
+char normalize(char c) {
+    if (!is_upper(c) && !is_lower(c)) // !(is_upper(c) || is_lower(c)) -> De Morgan
+        return -1;
+    if (is_upper(c))
+        return c + ('a' - 'A');
+    else
+        return c;
+}
+
+
+
+
+int check(char *wort1, char *wort2, char c) {
+    if (strlen(wort1) == 0 || strlen(wort1) != strlen(wort2))
+        return -1;
+    for (int i = 0; wort1[i] != '\0'; i++) {
+        if (wort1[i] == c) {
+            wort2[i] = c;
+        }
+    }
+    return 0;
+}
+
+char* init(int sz, char c) {
+    char *wort = malloc(sizeof(char)*sz + 1);
+    for (int i = 0; i < sz; i++) {
+        wort[i] = c;
+    }
+    wort[sz] = '\0';
+    return wort;
 }
 
 int main() {
-    const char secret[] = "REDBULL4EVER";
-    const int len = sizeof(secret) - 1;
-    char guessed[len + 1];
-    const char guess;   
+    char *wort1 = "WORT";
+    char *wort2 = init(strlen(wort1), '?');
 
-    // Initialisieren mit '_' und Null-Terminierung am Ende
-    for (int i = 0; i < len; i++) {
-        guessed[i] = '_';
-    }
-    guessed[len] = '\0';
+    dump(wort2);
+    check(wort1, wort2, 'O');
+    dump(wort2);
+    check(wort1, wort2, 'X');
+    dump(wort2);
 
-    int fails=0;
-    while (fails < 5)
-    {
-        int hits = 0;
-    
-        printf("Errate den grossen Buchstaben: ");
-        scanf(" %c", &guess);
-
-        for (int i = 0; i < len; i++)
-        {
-            if (secret[i] == guess) 
-            {
-                hits++;
-                guessed[i] = guess;
-            }   
-        }
-
-        for (int i = 0; i < len; i++)
-        {
-            printf("%c ", guessed[i]);
-        }   
-
-        printf("\n%d mal ist der Buchstabe im Wort enthalten.\n", hits);
-
-        if (hits == 0)
-            fails++;
-    }
+    free(wort2);
 
     return 0;
 }
